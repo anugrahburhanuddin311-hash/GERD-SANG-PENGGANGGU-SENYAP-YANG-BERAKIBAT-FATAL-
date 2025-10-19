@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Edukatif GERD - Ular Tangga 2 Pemain</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- Untuk ikon -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #f0f8ff, #e6f7ff);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM4N0NFRUIiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1zaXplPSI0OCIgZmlsbD0iI0ZGRkZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgdGV4dC1iYXNlPSJtaWRkbGUiPkJhY2tncm91bmQgR0VSRCBFZHU8L3RleHQ+PC9zdmc+'); /* SVG base64 sebagai latar belakang */
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        header {
+            background: rgba(0, 123, 255, 0.9);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        header .icon {
+            font-size: 100px;
+            margin: 10px;
+        }
+        #tiktok-video {
+            margin: 20px auto;
+            max-width: 605px;
+            min-width: 325px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 10px;
+        }
+        #board {
+            display: grid;
+            grid-template-columns: repeat(10, 60px);
+            grid-template-rows: repeat(10, 60px);
+            gap: 5px;
+            margin: 20px auto;
+            width: 650px;
+            height: 650px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjUwIiBoZWlnaHQ9IjY1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjRkZGRkZGRiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjI0IiBmaWxsPSIjMDAwMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB0ZXh0LWJhc2U9Im1pZGRsZSI+Qm9hcmQgUGF0dGVybjwvdGV4dD48L3N2Zz4=') no-repeat center;
+            background-size: cover;
+            border: 2px solid #007bff;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        .cell {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ccc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            position: relative;
+            border-radius: 5px;
+        }
+        .cell .emoji {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+        .ladder {
+            background: rgba(40, 167, 69, 0.8);
+            color: white;
+        }
+        .ladder::before {
+            content: "🪜"; /* Ikon tangga */
+            font-size: 20px;
+        }
+        .snake {
+            background: rgba(220, 53, 69, 0.8);
+            color: white;
+        }
+        .snake::before {
+            content: "🐍"; /* Ikon ular */
+            font-size: 20px;
+        }
+        .player {
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            position: absolute;
+            box-shadow: 0 0 5px #000;
+        }
+        .player1 {
+            background: #FF0000; /* Merah untuk P1 */
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        .player2 {
+            background: #0000FF; /* Biru untuk P2 */
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        #dice {
+            font-size: 24px;
+            margin: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #218838;
+        }
+        #question {
+            margin: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        .option {
+            margin: 5px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .option:hover {
+            background: #0056b3;
+        }
+        #result {
+            font-weight: bold;
+            color: #007bff;
+        }
+        #turn {
+            font-size: 18px;
+            margin: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 10px;
+        }
+        #winner {
+            font-size: 24px;
+            color: #28a745;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-stethoscope"></i> Game Edukatif GERD: Ular Tangga 2 Pemain</h1>
+        <div class="icon">🏥</div> <!-- Emoji sebagai ikon GERD -->
+        <p>Jawab pertanyaan tentang GERD untuk maju! Lempar dadu, jawab benar untuk naik tangga, salah untuk turun. Siapa duluan sampai finish menang!</p>
+        <p><i class="fas fa-info-circle"></i> Pelajari gejala, penyebab, dan pencegahan GERD sambil bermain!</p>
+    </header>
+
+    <!-- Video TikTok yang Ditambahkan -->
+    <div id="tiktok-video">
+        <h3>Video Edukatif GERD dari TikTok</h3>
+        <p>Tonton video ini untuk informasi tambahan tentang GERD!</p>
+        <iframe src="https://www.tiktok.com/embed/v2/ZSUqYohHK" width="605" height="728" frameborder="0" allowfullscreen></iframe>
+        <p>Jika video tidak muncul, <a href="https://vt.tiktok.com/ZSUqYohHK/" target="_blank">klik di sini untuk buka di TikTok</a>.</p>
+    </div>
+
+    <div id="turn">Giliran: Pemain 1</div>
+    <div id="board"></div>
+    <div id="dice"><i class="fas fa-dice"></i> Angka Dadu: -</div>
+    <button onclick="rollDice()"><i class="fas fa-dice-five"></i> Lempar Dadu</button>
+    <div id="question">
+        <p id="qText"><i class="fas fa-question-circle"></i></p>
+        <div id="options"></div>
+        <button onclick="submitAnswer()"><i class="fas fa-check"></i> Jawab</button>
+        <p id="result"></p>
+    </div>
+    <div id="winner"></div>
+
+    <script>
+        const boardSize = 100;
+        let playerPos = [0, 0]; // Posisi pemain 1 dan 2
+        let currentPlayer = 0; // 0 untuk pemain 1, 1 untuk pemain 2
+        let currentDice = 0;
+        let questions = [
+            { q: "Apa itu GERD?", options: ["Gangguan pencernaan", "Sakit kepala", "Nyeri punggung"], correct: 0, emoji: "🍽️" },
+            { q: "Prevalensi GERD di Indonesia?", options: ["4.9%", "10%", "1%"], correct: 0, emoji: "📊" },
+            { q: "Penyebab utama GERD?", options: ["Makanan berlemak", "Olahraga berlebih", "Tidur cukup"], correct: 0, emoji: "🍔" },
+            { q: "Gejala heartburn adalah?", options: ["Rasa terbakar di dada", "Sakit gigi", "Pusing"], correct: 0, emoji: "🔥" },
+            { q: "Cara mencegah GERD?", options: ["Pola makan sehat", "Minum alkohol", "Merokok"], correct: 0, emoji: "🥗" },
+            { q: "Apa yang terjadi jika asam lambung naik?", options: ["Naik ke kerongkongan", "Turun ke usus", "Tetap di lambung"], correct: 0, emoji: "⚗️" },
+            { q: "Gejala mual dan muntah terkait?", options: ["Ya", "Tidak"], correct: 0, emoji: "🤢" },
+            { q: "Obesitas bisa menyebabkan GERD?", options: ["Ya", "Tidak"], correct: 0, emoji: "⚖️" },
+            { q: "Olahraga rutin membantu?", options: ["Ya", "Tidak"], correct: 0, emoji: "🏃‍♂️" },
+            { q: "Stres bisa memicu GERD?", options: ["Ya", "Tidak"], correct: 0, emoji: "😰" },
+        ];
+        let ladders = {
+            5: { up: 15, down: 3 },
+            20: { up: 35, down: 10 },
+            40: { up: 60, down: 25 },
+            55: { up: 75, down: 40 },
+            70: { up: 90, down: 50 },
+        };
+        let cellEmojis = [
+            "1️⃣", "🍽️", "📊", "🍔", "🔥", "🥗", "⚗️", "🤢", "⚖️", "🏃‍♂️",
+            "😰", "2️⃣", "🍽️", "📊", "🍔", "🔥", "🥗", "⚗️", "🤢", "⚖️",
+            "🏃‍♂️", "😰", "3️⃣", "🍽️", "📊", "🍔", "🔥", "🥗", "⚗️", "🤢",
+            "⚖️", "🏃‍♂️", "😰", "4️⃣", "🍽️", "📊", "🍔", "🔥", "🥗", "⚗️",
+            "🤢", "⚖️", "🏃‍♂️", "😰", "5️⃣", "🍽️", "📊", "🍔", "🔥", "🥗",
+            "⚗️", "🤢", "⚖️", "🏃‍♂️", "😰", "6️⃣", "🍽️", "📊", "🍔", "🔥",
+            "🥗", "⚗️", "🤢", "⚖️", "🏃‍♂️", "😰", "7️⃣", "🍽️", "📊", "🍔",
+            "🔥", "🥗", "⚗️", "🤢", "⚖️", "🏃‍♂️", "😰", "8️⃣", "🍽️", "📊",
+            "🍔", "🔥", "🥗", "⚗️", "🤢", "⚖️", "🏃‍♂️", "😰", "9️⃣", "🍽️",
+            "📊", "🍔", "🔥", "🥗", "⚗️", "🤢", "⚖️", "🏃‍♂️", "😰", "🔟"
+        ];
+
+        function createBoard() {
+            const board = document.getElementById('board');
+            for (let i = 0; i < boardSize; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.id = `cell-${i}`;
+                const emoji = document.createElement('div');
+                emoji.className = 'emoji';
+                emoji.innerText = cellEmojis[i];
+                cell.appendChild(emoji);
+                cell.innerHTML += `<span>${i + 1}</span>`;
+                if (ladders[i + 1]) cell.classList.add('ladder');
+                board.appendChild(cell);
+            }
+            updatePlayers();
+        }
+
+        function updatePlayers() {
+            document.querySelectorAll('.player').forEach(p => p.remove());
+            for (let p = 0; p < 2; p++) {
+                const cell = document.getElementById(`cell-${playerPos[p]}`);
+                if (cell) {
+                    const player = document.createElement('div');
+                    player.className = `player player${p + 1}`;
+                    player.innerText = `P${p + 1}`;
+                    cell.appendChild(player);
+                }
+            }
+        }
+
+        function rollDice() {
+            currentDice = Math.floor(Math.random() * 6) + 1;
+            document.getElementById('dice').innerHTML = `<i class="fas fa-dice-${currentDice}"></i> Angka Dadu: ${currentDice}`;
+            playerPos[currentPlayer] += currentDice;
+            if (playerPos[currentPlayer] >= boardSize) {
+                playerPos[currentPlayer] = boardSize - 1;
+                document.getElementById('winner').innerText = `Pemain ${currentPlayer + 1} Menang!`;
+                document.getElementById('winner').style.display = 'block';
+                return;
+            }
+            updatePlayers();
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[Math.floor(Math.random() * questions.length)];
+            document.getElementById('qText').innerHTML = `<span class="emoji">${q.emoji}</span> ${q.q}`;
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option';
+                btn.innerText = opt;
+                btn.onclick = () => selectAnswer(idx, q.correct);
+                optionsDiv.appendChild(btn);
+            });
+            document.getElementById('question').style.display = 'block';
+            document.getElementById('result').innerText = '';
+        }
+
+        function selectAnswer(selected, correct) {
+            if (selected === correct) {
+                document.getElementById('result').innerHTML = '<i class="fas fa-thumbs-up"></i> Benar! Maju.';
+                if (ladders[playerPos[currentPlayer] + 1]) {
+                    playerPos[currentPlayer] = ladders[playerPos[currentPlayer] + 1].up - 1;
+                }
+            } else {
+                document.getElementById('result').innerHTML = '<i class="fas fa-thumbs-down"></i> Salah! Mundur.';
+                if (ladders[playerPos[currentPlayer] + 1]) {
+                    playerPos[currentPlayer] = ladders[playerPos[currentPlayer] + 1].down - 1;
+                } else {
+                    playerPos[currentPlayer] = Math.max(0, playerPos[currentPlayer] - 5);
+                }
+            }
+            updatePlayers();
+            setTimeout(() => {
+                document.getElementById('question').style.display = 'none';
+                currentPlayer = 1 - currentPlayer; // Ganti giliran
+                document.getElementById('turn').innerText = `Giliran: Pemain ${currentPlayer + 1}`;
+            }, 2000);
+        }
+
+        createBoard();
+    </script>
+</body>
+</html>
